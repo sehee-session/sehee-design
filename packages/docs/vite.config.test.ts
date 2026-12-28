@@ -16,6 +16,6 @@ test('DOCS_BASE가 없으면 base는 /이다', async () => {
 });
 
 test('DOCS_BASE를 base로 쓴다', async () => {
-  vi.stubEnv('DOCS_BASE', '/seh-ui/');
-  expect(await loadBase()).toBe('/seh-ui/');
+  vi.stubEnv('DOCS_BASE', '/sehee-design/');
+  expect(await loadBase()).toBe('/sehee-design/');
 });

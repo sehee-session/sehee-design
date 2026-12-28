@@ -2,7 +2,7 @@
 
 개인 디자인 시스템이에요. 특정 프레임워크에 묶이지 않도록 만들었어요.
 
-문서 사이트: https://sehee-session.github.io/seh-ui/
+문서 사이트: https://sehee-session.github.io/sehee-design/
 
 ## 패키지
 

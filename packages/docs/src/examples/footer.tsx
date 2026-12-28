@@ -15,7 +15,7 @@ const FooterExample = () => (
     </Footer.Brand>
 
     <Footer.Links title="sehee-design">
-      <Footer.Link href="https://github.com/sehee-session/seh-ui">
+      <Footer.Link href="https://github.com/sehee-session/sehee-design">
         GitHub
       </Footer.Link>
       <span>프레임워크에 묶이지 않는 개인 디자인 시스템</span>
