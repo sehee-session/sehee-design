@@ -85,12 +85,12 @@ test('toast.warning 아이콘 규칙이 warning 색을 쓴다', () => {
   const styles = readCss('styles.css');
   const usesWarning = (className: string) =>
     new RegExp(
-      `\\.${className} \\{[^}]*color: var\\(--seh-ui-color-warning\\)`,
+      `\\.${className} \\{[^}]*color: var\\(--sehee-color-warning\\)`,
     ).test(styles);
 
   expect(classNames).toBeDefined();
   expect(classNames!.some(usesWarning)).toBe(true);
-  expect(styles).toContain('--seh-ui-color-warning:');
+  expect(styles).toContain('--sehee-color-warning:');
 });
 
 test('Typography는 variant마다 font-size와 font-weight를 자동으로 적용한다', () => {
@@ -122,10 +122,10 @@ test('Typography는 variant마다 font-size와 font-weight를 자동으로 적�
     );
 
     expect(rule?.[1]).toContain(
-      `font-size: var(--seh-ui-font-size-${fontSize});`,
+      `font-size: var(--sehee-font-size-${fontSize});`,
     );
     expect(rule?.[1]).toContain(
-      `font-weight: var(--seh-ui-font-weight-${fontWeight});`,
+      `font-weight: var(--sehee-font-weight-${fontWeight});`,
     );
   }
 });
@@ -142,7 +142,7 @@ test('neutral 버튼은 text를 배경으로, bg를 글자로 쓴다', () => {
   )?.[1];
 
   expect(className).toBeDefined();
-  expect(rule).toMatch(/background-color:\s*var\(--seh-ui-color-text\)/);
-  expect(rule).toMatch(/border-color:\s*var\(--seh-ui-color-text\)/);
-  expect(rule).toMatch(/(?<![-\w])color:\s*var\(--seh-ui-color-bg\)/);
+  expect(rule).toMatch(/background-color:\s*var\(--sehee-color-text\)/);
+  expect(rule).toMatch(/border-color:\s*var\(--sehee-color-text\)/);
+  expect(rule).toMatch(/(?<![-\w])color:\s*var\(--sehee-color-bg\)/);
 });

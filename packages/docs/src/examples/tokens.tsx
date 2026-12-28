@@ -76,7 +76,7 @@ const Entries = ({
           <code>{value}</code>
         </td>
         <td>
-          <code>{`--seh-ui-${unit}-${name}`}</code>
+          <code>{`--sehee-${unit}-${name}`}</code>
         </td>
       </tr>
     ))}

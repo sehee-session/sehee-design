@@ -44,7 +44,7 @@ export const TokenUsageSection = ({
                           <span
                             className="docs-swatch"
                             style={{
-                              backgroundColor: `var(--seh-ui-color-${toKebab(token)})`,
+                              backgroundColor: `var(--sehee-color-${toKebab(token)})`,
                             }}
                           />
                         ) : null}
