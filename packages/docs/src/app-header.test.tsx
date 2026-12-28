@@ -19,7 +19,7 @@ const scrollTo = (next: number) => {
 };
 
 const header = () =>
-  screen.getByRole('link', { name: 'seh-ui' }).parentElement!;
+  screen.getByRole('link', { name: 'sehee-design' }).parentElement!;
 
 const hidden = () =>
   document

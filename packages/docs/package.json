@@ -1,5 +1,5 @@
 {
-  "name": "@seh-ui/docs",
+  "name": "@sehee-design/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@seh-ui/react": "workspace:*",
-    "@seh-ui/tokens": "workspace:*",
+    "@sehee-design/react": "workspace:*",
+    "@sehee-design/tokens": "workspace:*",
     "@shikijs/core": "^4.6.1",
     "@shikijs/engine-javascript": "^4.6.1",
     "@shikijs/langs": "^4.6.1",

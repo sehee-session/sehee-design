@@ -4,7 +4,7 @@ import {
   type IconName,
   type IconSize,
   vars,
-} from '@seh-ui/react';
+} from '@sehee-design/react';
 import type * as React from 'react';
 
 import { glyphs } from '../../../react/src/icon/glyphs';

@@ -7,7 +7,7 @@ import {
   shadow,
   size,
   spacing,
-} from '@seh-ui/tokens';
+} from '@sehee-design/tokens';
 import {
   assignVars,
   createGlobalTheme,
@@ -30,7 +30,7 @@ const toKebab = (name: string) =>
 
 export const vars = createGlobalThemeContract(
   tokens,
-  (_, path) => `seh-ui-${path.map(toKebab).join('-')}`,
+  (_, path) => `sehee-${path.map(toKebab).join('-')}`,
 );
 
 createGlobalTheme(':root', vars, tokens);

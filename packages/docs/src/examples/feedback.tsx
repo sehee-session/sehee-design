@@ -1,4 +1,10 @@
-import { Button, buttonClassName, Feedback, Icon, vars } from '@seh-ui/react';
+import {
+  Button,
+  buttonClassName,
+  Feedback,
+  Icon,
+  vars,
+} from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

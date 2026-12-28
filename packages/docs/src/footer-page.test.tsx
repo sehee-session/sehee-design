@@ -43,7 +43,7 @@ test('미리보기의 Links nav는 title을 이름으로 갖고 서로 다르다
     null,
   );
   expect(
-    within(preview).getByRole('navigation', { name: 'seh-ui' }),
+    within(preview).getByRole('navigation', { name: 'sehee-design' }),
   ).toBeInTheDocument();
   expect(
     within(preview).getByRole('navigation', { name: 'heestory' }),

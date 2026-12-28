@@ -1,5 +1,5 @@
 import { act, render, screen, within } from '@testing-library/react';
-import { Progress } from '@seh-ui/react';
+import { Progress } from '@sehee-design/react';
 import axe from 'axe-core';
 import { beforeEach, expect, test } from 'vitest';
 

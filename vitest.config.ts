@@ -18,9 +18,9 @@ const keepRawSource = (plugin: Plugin): Plugin => {
 export default defineConfig({
   plugins: [[vanillaExtractPlugin()].flat().map(keepRawSource)],
   resolve: {
-    conditions: ['@seh-ui/source', ...defaultClientConditions],
+    conditions: ['@sehee-design/source', ...defaultClientConditions],
     alias: {
-      '@seh-ui/tokens': fileURLToPath(
+      '@sehee-design/tokens': fileURLToPath(
         new URL('./packages/tokens/src/index.ts', import.meta.url),
       ),
     },

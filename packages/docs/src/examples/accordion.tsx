@@ -1,4 +1,4 @@
-import { Accordion, vars } from '@seh-ui/react';
+import { Accordion, vars } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

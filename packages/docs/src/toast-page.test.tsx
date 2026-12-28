@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import axe from 'axe-core';
-import { toast } from '@seh-ui/react';
+import { toast } from '@sehee-design/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './app';

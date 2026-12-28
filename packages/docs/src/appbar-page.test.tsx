@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { Appbar } from '@seh-ui/react';
+import { Appbar } from '@sehee-design/react';
 import axe from 'axe-core';
 import { beforeEach, expect, test } from 'vitest';
 

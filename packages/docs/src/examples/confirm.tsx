@@ -5,7 +5,7 @@ import {
   type ConfirmOptions,
   ConfirmProvider,
   vars,
-} from '@seh-ui/react';
+} from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

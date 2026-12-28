@@ -1,6 +1,6 @@
 # AGENTS.md
 
-seh-ui는 개인 디자인 시스템이다. 특정 프레임워크(React Router, TanStack Start 등)에 묶이지 않게 만든다.
+sehee-design은 개인 디자인 시스템이다. 특정 프레임워크(React Router, TanStack Start 등)에 묶이지 않게 만든다.
 
 ## 코드 스타일
 

@@ -1,9 +1,9 @@
-import { contrast, darkColor, lightColor } from '@seh-ui/tokens';
+import { contrast, darkColor, lightColor } from '@sehee-design/tokens';
 import { expect, test } from 'vitest';
 
 import { highlight } from './highlight';
 
-const sample = `import { Button } from '@seh-ui/react';
+const sample = `import { Button } from '@sehee-design/react';
 
 // 주석
 export const Example = () => (

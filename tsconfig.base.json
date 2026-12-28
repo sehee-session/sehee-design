@@ -6,7 +6,7 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "types": [],
-    "customConditions": ["@seh-ui/source"],
+    "customConditions": ["@sehee-design/source"],
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "esModuleInterop": true,

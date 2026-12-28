@@ -1,11 +1,11 @@
-# @seh-ui/react
+# @sehee-design/react
 
-seh-ui의 React 컴포넌트예요.
+sehee-design의 React 컴포넌트예요.
 
 ## 설치
 
 ```bash
-pnpm add @seh-ui/react react react-dom
+pnpm add @sehee-design/react react react-dom
 ```
 
 React 19 이상이 필요해요.
@@ -15,8 +15,8 @@ React 19 이상이 필요해요.
 앱 진입점에서 CSS 두 개를 한 번 import해요. 빠지면 컴포넌트가 스타일 없이 나와요.
 
 ```tsx
-import '@seh-ui/react/styles.css';
-import '@seh-ui/react/global.css';
+import '@sehee-design/react/styles.css';
+import '@sehee-design/react/global.css';
 ```
 
 | 파일         | 내용                                     |
@@ -29,7 +29,7 @@ import '@seh-ui/react/global.css';
 ## 사용
 
 ```tsx
-import { Button, Input } from '@seh-ui/react';
+import { Button, Input } from '@sehee-design/react';
 
 export const Example = () => (
   <>
@@ -48,7 +48,12 @@ export const Example = () => (
 `ToastProvider`와 `ConfirmProvider`를 앱에 한 번 넣어 두면 어디서든 함수로 호출할 수 있어요.
 
 ```tsx
-import { ConfirmProvider, ToastProvider, confirm, toast } from '@seh-ui/react';
+import {
+  ConfirmProvider,
+  ToastProvider,
+  confirm,
+  toast,
+} from '@sehee-design/react';
 
 export const Root = () => (
   <>
@@ -76,7 +81,7 @@ const remove = async () => {
 `ColorModeToggle`은 상태를 직접 관리하지 않으니, 선택한 값을 저장하고 `data-theme`에 반영하는 코드는 앱에서 작성해요.
 
 ```tsx
-import { ColorModeToggle, type ColorMode } from '@seh-ui/react';
+import { ColorModeToggle, type ColorMode } from '@sehee-design/react';
 import * as React from 'react';
 
 export const Toggle = () => {
@@ -101,7 +106,7 @@ export const Toggle = () => {
 `vars`로 색, 간격 같은 토큰을 CSS 변수로 쓸 수 있어요.
 
 ```tsx
-import { vars } from '@seh-ui/react';
+import { vars } from '@sehee-design/react';
 
 export const Box = () => (
   <div style={{ padding: vars.spacing.md, color: vars.color.text }} />

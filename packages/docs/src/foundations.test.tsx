@@ -1,6 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
 import axe from 'axe-core';
-import { contrast, darkColor, lightColor } from '@seh-ui/tokens';
+import { contrast, darkColor, lightColor } from '@sehee-design/tokens';
 import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
