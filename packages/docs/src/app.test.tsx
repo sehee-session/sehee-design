@@ -132,3 +132,16 @@ test('홈의 코드 영역은 키보드로 스크롤할 수 있다', () => {
     '0',
   );
 });
+
+test('홈에 토스트·확인 창과 다크 모드 안내가 있다', () => {
+  render(<App />);
+  for (const [heading, label, code] of [
+    ['토스트와 확인 창', '토스트와 확인 창 예', 'ConfirmProvider'],
+    ['라이트·다크 모드', '다크 모드 예', 'dataset.theme'],
+  ]) {
+    expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
+    const example = screen.getByLabelText(label, { selector: 'pre' });
+    expect(example).toHaveTextContent(code);
+    expect(example).toHaveAttribute('tabindex', '0');
+  }
+});

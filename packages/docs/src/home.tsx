@@ -16,6 +16,35 @@ export const Example = () => (
   </>
 );`;
 
+const feedback = `import {
+  ConfirmProvider,
+  ToastProvider,
+  confirm,
+  toast,
+} from '@sehee-design/react';
+
+export const Root = () => (
+  <>
+    <App />
+    <ToastProvider />
+    <ConfirmProvider />
+  </>
+);
+
+const remove = async () => {
+  const confirmed = await confirm.open({
+    title: '삭제할까요?',
+    description: '되돌릴 수 없어요.',
+    confirmVariant: 'danger',
+  });
+
+  if (confirmed) toast.success('삭제했어요');
+};`;
+
+const colorMode = `document.documentElement.dataset.theme = 'dark';
+
+delete document.documentElement.dataset.theme;`;
+
 type HomeProps = {
   names: string[];
 };
@@ -54,6 +83,38 @@ export const Home = ({ names }: HomeProps) => (
       >
         <code>{usage}</code>
       </pre>
+
+      <div className="docs-principle">
+        <h3 className="docs-a11y-title">토스트와 확인 창</h3>
+        <p>
+          ToastProvider와 ConfirmProvider를 앱에 한 번 넣어 두면 어디서든 함수로
+          호출할 수 있어요.
+        </p>
+        <pre
+          className="docs-code"
+          tabIndex={0}
+          role="region"
+          aria-label="토스트와 확인 창 예"
+        >
+          <code>{feedback}</code>
+        </pre>
+      </div>
+      <div className="docs-principle">
+        <h3 className="docs-a11y-title">라이트·다크 모드</h3>
+        <p>
+          html 요소에 data-theme을 light나 dark로 붙이면 그 모드로 고정되고,
+          지우면 기기 설정을 따라요. ColorModeToggle은 상태를 직접 관리하지
+          않으니 선택한 값을 저장하고 반영하는 코드는 앱에서 작성해요.
+        </p>
+        <pre
+          className="docs-code"
+          tabIndex={0}
+          role="region"
+          aria-label="다크 모드 예"
+        >
+          <code>{colorMode}</code>
+        </pre>
+      </div>
     </section>
 
     <section className="docs-section" aria-labelledby="home-principles">
