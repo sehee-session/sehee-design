@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { avatarSizes, image } from './avatar.css';
 import { join } from '../utils/join';
+import { Image } from '../image/image';
 
 export type AvatarSize = keyof typeof avatarSizes;
 
@@ -32,6 +33,8 @@ export const Avatar = ({
 }: AvatarProps) => {
   const [failedSrc, setFailedSrc] = React.useState<string>();
 
+  if (failedSrc && failedSrc !== src) setFailedSrc(undefined);
+
   return (
     <span
       role="img"
@@ -40,7 +43,7 @@ export const Avatar = ({
       className={join(avatarSizes[size], className)}
     >
       {src && src !== failedSrc ? (
-        <img
+        <Image
           className={image}
           src={src}
           alt=""

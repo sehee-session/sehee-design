@@ -108,7 +108,7 @@ export const meta: PageMeta = {
           name: 'fallbackSrc',
           type: 'string',
           description:
-            'src가 없거나 이미지가 깨졌을 때 대신 보이는 이미지예요. 없으면 깨져도 바꾸지 않아요.',
+            'src가 없거나 이미지가 깨졌을 때 대신 보이는 이미지예요. 없으면 깨져도 바꾸지 않아요. 동작은 Image와 같아요.',
         },
         {
           name: 'alt',

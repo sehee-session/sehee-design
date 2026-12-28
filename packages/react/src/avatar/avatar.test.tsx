@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Avatar } from './avatar';
 import * as styles from './avatar.css';
 
@@ -48,6 +48,29 @@ describe('Avatar', () => {
 
     rerender(<Avatar name="희희" src="/next.png" />);
     expect(getImage()).toHaveAttribute('src', '/next.png');
+  });
+
+  it('깨졌던 src로 돌아와도 다시 이미지를 시도한다', () => {
+    const { rerender } = render(<Avatar name="희희" src="/a.png" />);
+    fireEvent.error(getImage()!);
+
+    rerender(<Avatar name="희희" src="/b.png" />);
+    rerender(<Avatar name="희희" src="/a.png" />);
+
+    expect(getImage()).toHaveAttribute('src', '/a.png');
+  });
+
+  it('마운트 전에 깨진 이미지는 같은 src를 다시 불러온다', () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(
+      true,
+    );
+    const setAttribute = vi.spyOn(HTMLImageElement.prototype, 'setAttribute');
+
+    render(<Avatar name="희희" src="/broken.png" />);
+
+    expect(
+      setAttribute.mock.calls.filter(([name]) => name === 'src'),
+    ).toHaveLength(2);
   });
 
   it('size에 맞는 클래스를 붙이고 기본은 md다', () => {
