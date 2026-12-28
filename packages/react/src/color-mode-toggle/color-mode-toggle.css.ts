@@ -40,7 +40,7 @@ globalStyle(`button.${trigger}:focus-visible`, {
   outlineOffset: '3px',
 });
 
-globalStyle(`:where(button.${trigger}) > svg`, {
+globalStyle(`html :where(button.${trigger}) > svg`, {
   vars: { [slotSize]: glyph },
   width: glyph,
   height: glyph,

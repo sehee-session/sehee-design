@@ -156,6 +156,6 @@ test('버튼의 아이콘 크기 규칙은 size를 직접 준 Icon의 클래스�
 test('색상 모드 버튼의 아이콘 크기 규칙은 size를 직접 준 Icon의 클래스보다 약하다', () => {
   const styles = readCss('styles.css');
 
-  expect(styles).toMatch(/:where\(button\.[\w-]+\)\s*>\s*svg\s*\{\s*--/);
+  expect(styles).toMatch(/html\s+:where\(button\.[\w-]+\)\s*>\s*svg\s*\{\s*--/);
   expect(styles).not.toMatch(/(?<!:where\()button\.[\w-]+\s*>\s*svg/);
 });
