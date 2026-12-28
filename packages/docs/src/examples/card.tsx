@@ -1,9 +1,4 @@
-import {
-  Card,
-  type CardDirection,
-  type TypographyVariant,
-  vars,
-} from '@sehee-design/react';
+import { Card, type CardDirection, vars } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
@@ -25,7 +20,10 @@ const tags = {
   h5: true,
   h6: true,
   p: true,
-} satisfies Record<TypographyVariant, true>;
+  span: true,
+  strong: true,
+  time: true,
+} satisfies Record<NonNullable<TitleProps['as']>, true>;
 
 const column: React.CSSProperties = {
   display: 'flex',

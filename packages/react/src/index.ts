@@ -63,5 +63,8 @@ export type { ToastType } from './toast/toast-store';
 export { Tooltip } from './tooltip/tooltip';
 export type { TooltipPlacement } from './tooltip/tooltip';
 export { Typography } from './typography/typography';
-export type { TypographyVariant } from './typography/typography';
+export type {
+  TypographyColor,
+  TypographyVariant,
+} from './typography/typography';
 export { VisuallyHidden } from './visually-hidden/visually-hidden';

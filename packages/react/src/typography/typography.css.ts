@@ -5,6 +5,9 @@ const text = (fontSize: string, fontWeight: string) => ({
   margin: 0,
   fontSize,
   fontWeight,
+  selectors: {
+    ':where(strong)&': { fontWeight: vars.fontWeight.bold },
+  },
 });
 
 export const typographyVariants = styleVariants({
@@ -15,4 +18,18 @@ export const typographyVariants = styleVariants({
   h5: text(vars.fontSize.lg, vars.fontWeight.medium),
   h6: text(vars.fontSize.md, vars.fontWeight.medium),
   p: text(vars.fontSize.md, vars.fontWeight.regular),
+  small: text(vars.fontSize.sm, vars.fontWeight.regular),
+  caption: text(vars.fontSize.xs, vars.fontWeight.regular),
+});
+
+const tone = (color: string) => ({
+  selectors: {
+    '&&': { color },
+  },
+});
+
+export const typographyColors = styleVariants({
+  default: tone(vars.color.text),
+  dim: tone(vars.color.textDim),
+  danger: tone(vars.color.danger),
 });

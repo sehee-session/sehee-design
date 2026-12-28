@@ -27,15 +27,16 @@ const Content = ({ className, ...props }: React.ComponentProps<'div'>) => (
 
 type TypographyProps = React.ComponentProps<typeof Typography>;
 
-const Title = ({
-  as = 'h2',
-  className,
-  ...props
-}: Omit<TypographyProps, 'variant'>) => (
+type TitleProps = TypographyProps extends infer Props
+  ? Props extends unknown
+    ? Omit<Props, 'variant'>
+    : never
+  : never;
+
+const Title = ({ className, ...props }: TitleProps) => (
   <Typography
-    {...props}
+    {...(props.as === 'time' ? props : { ...props, as: props.as ?? 'h2' })}
     variant="h5"
-    as={as}
     className={join(styles.title, className)}
   />
 );
@@ -43,7 +44,7 @@ const Title = ({
 const Description = ({
   className,
   ...props
-}: Omit<TypographyProps, 'variant' | 'as'>) => (
+}: Omit<TypographyProps, 'variant' | 'as' | 'dateTime'>) => (
   <Typography
     {...props}
     variant="p"
