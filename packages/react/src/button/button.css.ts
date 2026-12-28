@@ -4,6 +4,7 @@ import {
   style,
   styleVariants,
 } from '@vanilla-extract/css';
+import { slotSize } from '../icon/icon.css';
 import { vars } from '../styles/theme.css';
 
 const height = createVar();
@@ -36,7 +37,8 @@ const base = style({
   },
 });
 
-globalStyle(`${base} > svg`, {
+globalStyle(`html :where(${base}) > svg`, {
+  vars: { [slotSize]: iconSize },
   width: iconSize,
   height: iconSize,
 });

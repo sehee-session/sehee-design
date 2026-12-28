@@ -91,10 +91,18 @@ describe('Icon', () => {
     expect(screen.getByRole('button', { name: '저장' })).toBeInTheDocument();
   });
 
-  it('기본 크기는 md이고 className을 함께 붙인다', () => {
+  it('size를 안 주면 기본 크기 클래스와 className을 함께 붙인다', () => {
     const svg = renderIcon(<Icon icon="close" className="extra" />);
 
-    expect(svg).toHaveClass(styles.iconSizes.md, 'extra');
+    expect(svg).toHaveClass(styles.defaultIconSize, 'extra');
+    expect(svg).not.toHaveClass(styles.iconSizes.md);
+  });
+
+  it('size="md"를 직접 주면 크기를 고정하는 클래스를 붙인다', () => {
+    const svg = renderIcon(<Icon icon="close" size="md" />);
+
+    expect(svg).toHaveClass(styles.iconSizes.md);
+    expect(svg).not.toHaveClass(styles.defaultIconSize);
   });
 
   it('size에 맞는 클래스를 붙인다', () => {
@@ -126,5 +134,85 @@ describe('Icon', () => {
     const svg = renderIcon(<Icon icon="close" ref={ref} />);
 
     expect(ref.current).toBe(svg);
+  });
+});
+
+const extent = (svg: SVGSVGElement) => {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  const add = (x: number, y: number) => {
+    xs.push(x);
+    ys.push(y);
+  };
+
+  svg.querySelectorAll('rect').forEach((rect) => {
+    const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((name) =>
+      Number(rect.getAttribute(name)),
+    );
+    add(x!, y!);
+    add(x! + width!, y! + height!);
+  });
+
+  svg.querySelectorAll('circle').forEach((circle) => {
+    const [cx, cy, r] = ['cx', 'cy', 'r'].map((name) =>
+      Number(circle.getAttribute(name)),
+    );
+    add(cx! - r!, cy! - r!);
+    add(cx! + r!, cy! + r!);
+  });
+
+  svg.querySelectorAll('path').forEach((path) => {
+    let x = 0;
+    let y = 0;
+    const commands = path.getAttribute('d')!.match(/[a-z][^a-z]*/gi)!;
+    for (const command of commands) {
+      const type = command[0]!;
+      const values = (command.match(/-?(\d*\.\d+|\d+)/g) ?? []).map(Number);
+      const relative = type === type.toLowerCase();
+      const kind = type.toUpperCase();
+      const step = { H: 1, V: 1, A: 7, C: 6, S: 4, Z: 1 }[kind] ?? 2;
+      for (let i = 0; i < values.length; i += step) {
+        const [endX, endY] = values.slice(i + step - 2, i + step);
+        const last = values[i + step - 1]!;
+        if (kind === 'H') x = relative ? x + last : last;
+        else if (kind === 'V') y = relative ? y + last : last;
+        else {
+          x = relative ? x + endX! : endX!;
+          y = relative ? y + endY! : endY!;
+        }
+        add(x, y);
+      }
+    }
+  });
+
+  const round = (value: number) => Math.round(value * 10) / 10;
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+    .map(round)
+    .join(' ');
+};
+
+describe('아이콘 그림 영역', () => {
+  it.each<[IconName, string]>([
+    ['story', '4 2 20 22'],
+    ['empty', '4 2 20 22'],
+    ['copy', '4 2 20 22'],
+    ['copySuccess', '4 2 20 22'],
+    ['delete', '3 2 21 22'],
+    ['info', '2 2 22 22'],
+    ['success', '2 2 22 22'],
+    ['error', '2 2 22 22'],
+    ['save', '3 3 21 21'],
+    ['image', '3 3 21 21'],
+    ['table', '3 3 21 21'],
+    ['signOut', '3 3 21 21'],
+    ['check', '4 6 20 17'],
+    ['prev', '4 5 20 19'],
+    ['next', '4 5 20 19'],
+    ['up', '5 4 19 20'],
+    ['down', '5 4 19 20'],
+    ['code', '2 6 22 18'],
+    ['ul', '3 5 21 19'],
+  ])('%s 아이콘은 %s 영역을 채운다', (name, area) => {
+    expect(extent(renderIcon(<Icon icon={name} />))).toBe(area);
   });
 });

@@ -146,3 +146,11 @@ test('neutral 버튼은 text를 배경으로, bg를 글자로 쓴다', () => {
   expect(rule).toMatch(/border-color:\s*var\(--sehee-color-text\)/);
   expect(rule).toMatch(/(?<![-\w])color:\s*var\(--sehee-color-bg\)/);
 });
+
+test('버튼의 아이콘 크기 규칙은 svg 태그 선택자보다 강하고 Icon 크기 클래스보다 약하다', () => {
+  const styles = readCss('styles.css');
+
+  expect(styles).toMatch(
+    /(^|[{},]\s*)html :where\(\.[\w-]+\)\s*>\s*svg\s*\{\s*--/m,
+  );
+});

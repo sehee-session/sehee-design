@@ -87,7 +87,8 @@ export const meta: PageMeta = {
       name: 'size',
       type: unionType(Object.keys(sizeMap)),
       defaultValue: "'md'",
-      description: '아이콘의 크기예요.',
+      description:
+        '아이콘의 크기예요. 주지 않으면 md이고 Button 안에서는 버튼 크기를 따라요. 직접 주면 Button 안에서도 그 크기예요.',
     },
     {
       name: 'label',
