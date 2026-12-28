@@ -37,7 +37,7 @@ const base = style({
   },
 });
 
-globalStyle(`:where(${base}) > svg`, {
+globalStyle(`html :where(${base}) > svg`, {
   vars: { [slotSize]: iconSize },
   width: iconSize,
   height: iconSize,
