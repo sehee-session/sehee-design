@@ -5,12 +5,12 @@ import { nested } from './nested';
 test('안쪽 radius는 바깥 radius에서 padding을 뺀 값이다', () => {
   expect(nested({ radius: 'lg', padding: 'xs' })).toEqual({
     outer: {
-      borderRadius: 'var(--seh-ui-radius-lg)',
-      padding: 'var(--seh-ui-spacing-xs)',
+      borderRadius: 'var(--sehee-radius-lg)',
+      padding: 'var(--sehee-spacing-xs)',
     },
     inner: {
       borderRadius:
-        'max(0px, calc(var(--seh-ui-radius-lg) - var(--seh-ui-spacing-xs)))',
+        'max(0px, calc(var(--sehee-radius-lg) - var(--sehee-spacing-xs)))',
     },
   });
 });
@@ -24,6 +24,6 @@ test('테두리가 있으면 테두리 두께도 뺀다', () => {
 
   expect(outer).toMatchObject({ borderWidth: '1px' });
   expect(inner.borderRadius).toBe(
-    'max(0px, calc(var(--seh-ui-radius-lg) - var(--seh-ui-spacing-xs) - 1px))',
+    'max(0px, calc(var(--sehee-radius-lg) - var(--sehee-spacing-xs) - 1px))',
   );
 });

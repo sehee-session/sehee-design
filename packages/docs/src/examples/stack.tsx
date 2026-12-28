@@ -1,4 +1,4 @@
-import { Button, HStack, VStack } from '@seh-ui/react';
+import { Button, HStack, VStack } from '@sehee-design/react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 

@@ -6,7 +6,7 @@ import {
   shadow,
   size,
   spacing,
-} from '@seh-ui/tokens';
+} from '@sehee-design/tokens';
 
 const sources = import.meta.glob<string>(
   ['../../react/src/**/*.{ts,tsx}', '!**/*.test.{ts,tsx}'],

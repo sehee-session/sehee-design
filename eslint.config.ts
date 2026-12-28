@@ -13,11 +13,11 @@ const frameworkImports = {
     '@tanstack/*',
     '@base-ui/*',
   ],
-  message: 'seh-ui는 특정 프레임워크와 Base UI에 묶이지 않는다.',
+  message: 'sehee-design은 특정 프레임워크와 Base UI에 묶이지 않는다.',
 };
 
 const scaleTokens = {
-  name: '@seh-ui/tokens',
+  name: '@sehee-design/tokens',
   importNames: ['gray', 'orange', 'rose', 'green', 'yellow'],
   message: '컴포넌트는 scale 대신 vars.color의 semantic 이름을 쓴다.',
 };

@@ -1,4 +1,9 @@
-import { Appbar, Button, type ColorMode, ColorModeToggle } from '@seh-ui/react';
+import {
+  Appbar,
+  Button,
+  type ColorMode,
+  ColorModeToggle,
+} from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

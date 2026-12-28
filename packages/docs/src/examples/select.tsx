@@ -4,7 +4,7 @@ import {
   VisuallyHidden,
   type SelectSize,
   type SelectVariant,
-} from '@seh-ui/react';
+} from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

@@ -1,4 +1,4 @@
-import { Typography, vars } from '@seh-ui/react';
+import { Typography, vars } from '@sehee-design/react';
 import type * as React from 'react';
 
 import type { PageMeta } from '../page-meta';

@@ -1,11 +1,11 @@
 import { groupNames } from './nav';
 import { toHref } from './route';
 
-const install = 'pnpm add @seh-ui/react react react-dom';
+const install = 'pnpm add @sehee-design/react react react-dom';
 
-const usage = `import '@seh-ui/react/styles.css';
-import '@seh-ui/react/global.css';
-import { Button, Input } from '@seh-ui/react';
+const usage = `import '@sehee-design/react/styles.css';
+import '@sehee-design/react/global.css';
+import { Button, Input } from '@sehee-design/react';
 
 export const Example = () => (
   <>
@@ -22,9 +22,9 @@ type HomeProps = {
 
 export const Home = ({ names }: HomeProps) => (
   <article className="docs-article">
-    <h1 className="docs-page-title">seh-ui</h1>
+    <h1 className="docs-page-title">sehee-design</h1>
     <p className="docs-lead">
-      seh-ui는 React 컴포넌트와 디자인 토큰으로 이루어진 개인 디자인
+      sehee-design은 React 컴포넌트와 디자인 토큰으로 이루어진 개인 디자인
       시스템이에요. 이 사이트에서 컴포넌트를 미리 보고, 소스 코드, 접근성 확인
       결과를 함께 볼 수 있어요.
     </p>
@@ -90,8 +90,8 @@ export const Home = ({ names }: HomeProps) => (
       <p className="docs-empty">
         참고한 것: SEED Design System(seed-design.io)과 KRDS(대한민국 정부
         디자인 시스템). SEED는 fg.brand처럼 역할.의도-변형 이름의 3단 semantic
-        구조와 carrot 팔레트를 쓰고, seh-ui는 bg, surface, accent, danger 같은
-        평평한 11개 이름과 orange 팔레트를 써요.
+        구조와 carrot 팔레트를 쓰고, sehee-design은 bg, surface, accent, danger
+        같은 평평한 11개 이름과 orange 팔레트를 써요.
       </p>
     </section>
 

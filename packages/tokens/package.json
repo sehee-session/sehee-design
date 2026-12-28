@@ -1,11 +1,11 @@
 {
-  "name": "@seh-ui/tokens",
+  "name": "@sehee-design/tokens",
   "version": "0.1.0",
-  "description": "seh-ui design tokens",
+  "description": "sehee-design design tokens",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sehee-session/seh-ui.git",
+    "url": "git+https://github.com/sehee-session/sehee-design.git",
     "directory": "packages/tokens"
   },
   "keywords": [
@@ -22,7 +22,7 @@
   ],
   "exports": {
     ".": {
-      "@seh-ui/source": "./src/index.ts",
+      "@sehee-design/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }

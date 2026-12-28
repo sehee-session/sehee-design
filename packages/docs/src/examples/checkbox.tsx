@@ -1,4 +1,4 @@
-import { Checkbox, vars } from '@seh-ui/react';
+import { Checkbox, vars } from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

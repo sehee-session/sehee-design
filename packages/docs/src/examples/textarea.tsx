@@ -3,7 +3,7 @@ import {
   vars,
   type TextareaSize,
   type TextareaVariant,
-} from '@seh-ui/react';
+} from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

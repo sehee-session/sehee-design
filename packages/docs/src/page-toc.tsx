@@ -1,4 +1,4 @@
-import { TableOfContents } from '@seh-ui/react';
+import { TableOfContents } from '@sehee-design/react';
 import type * as React from 'react';
 
 import type { PageSection } from './page-sections';

@@ -1,4 +1,4 @@
-import { Button, Dialog } from '@seh-ui/react';
+import { Button, Dialog } from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

@@ -1,4 +1,4 @@
-import { Switch, vars } from '@seh-ui/react';
+import { Switch, vars } from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
