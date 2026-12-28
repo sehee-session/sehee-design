@@ -1,6 +1,6 @@
 # @sehee-design/react
 
-seh-ui의 React 컴포넌트예요.
+sehee-design의 React 컴포넌트예요.
 
 ## 설치
 

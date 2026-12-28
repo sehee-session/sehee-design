@@ -13,7 +13,7 @@ const frameworkImports = {
     '@tanstack/*',
     '@base-ui/*',
   ],
-  message: 'seh-ui는 특정 프레임워크와 Base UI에 묶이지 않는다.',
+  message: 'sehee-design은 특정 프레임워크와 Base UI에 묶이지 않는다.',
 };
 
 const scaleTokens = {

@@ -55,7 +55,7 @@ test('없는 경로는 홈으로 보낸다', () => {
   window.location.hash = '#/nope';
   render(<App />);
   expect(
-    screen.getByRole('heading', { level: 1, name: 'seh-ui' }),
+    screen.getByRole('heading', { level: 1, name: 'sehee-design' }),
   ).toBeInTheDocument();
   expect(window.location.hash).toBe('#/');
 });

@@ -14,7 +14,7 @@ const FooterExample = () => (
       <span>직접 만들고 직접 쓰는 것들을 모았어요.</span>
     </Footer.Brand>
 
-    <Footer.Links title="seh-ui">
+    <Footer.Links title="sehee-design">
       <Footer.Link href="https://github.com/sehee-session/seh-ui">
         GitHub
       </Footer.Link>
@@ -30,7 +30,7 @@ const FooterExample = () => (
 
     <Footer.Bottom>
       <span>© {new Date().getFullYear()} 희희</span>
-      <span>Built with seh-ui</span>
+      <span>Built with sehee-design</span>
     </Footer.Bottom>
   </Footer.Root>
 );
@@ -89,7 +89,7 @@ export const meta: PageMeta = {
         level: 'auto',
       },
       {
-        text: 'Links는 nav이고 title로 이름을 얻어요. 이름이 있는 nav는 랜드마크 목록에서 "seh-ui", "heestory"처럼 구분돼요. 미리보기의 두 nav가 서로 다른 이름을 갖는 것을 footer-page.test.tsx가 검사하고 axe의 같은 이름 landmark 중복 규칙에도 걸리지 않아요.',
+        text: 'Links는 nav이고 title로 이름을 얻어요. 이름이 있는 nav는 랜드마크 목록에서 "sehee-design", "heestory"처럼 구분돼요. 미리보기의 두 nav가 서로 다른 이름을 갖는 것을 footer-page.test.tsx가 검사하고 axe의 같은 이름 landmark 중복 규칙에도 걸리지 않아요.',
         level: 'auto',
       },
       {

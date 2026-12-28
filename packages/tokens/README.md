@@ -1,6 +1,6 @@
 # @sehee-design/tokens
 
-seh-ui의 디자인 토큰이에요. 값만 담은 일반 객체라서 React 없이도 쓸 수 있어요.
+sehee-design의 디자인 토큰이에요. 값만 담은 일반 객체라서 React 없이도 쓸 수 있어요.
 
 ## 설치
 

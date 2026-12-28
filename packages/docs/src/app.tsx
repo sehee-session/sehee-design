@@ -62,7 +62,7 @@ export const App = () => {
   }, []);
 
   React.useEffect(() => {
-    document.title = current ? `${current} - seh-ui` : 'seh-ui';
+    document.title = current ? `${current} - sehee-design` : 'sehee-design';
     if (!mounted.current) {
       mounted.current = true;
       return;
@@ -112,7 +112,7 @@ export const App = () => {
           {menuOpen ? '메뉴 닫기' : '메뉴'}
         </button>
         <a href="#/" className="docs-logo">
-          seh-ui
+          sehee-design
         </a>
         <button
           type="button"
