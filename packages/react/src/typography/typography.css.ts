@@ -6,7 +6,7 @@ const text = (fontSize: string, fontWeight: string) => ({
   fontSize,
   fontWeight,
   selectors: {
-    'strong&': { fontWeight: vars.fontWeight.bold },
+    ':where(strong)&': { fontWeight: vars.fontWeight.bold },
   },
 });
 

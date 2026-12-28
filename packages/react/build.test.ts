@@ -149,7 +149,7 @@ test('Typography의 color와 strong은 variant 모양보다 우선한다', () =>
   );
   expect(styles).toMatch(
     new RegExp(
-      `strong\\.${paragraph} \\{\\s*font-weight: var\\(--sehee-font-weight-bold\\)`,
+      `:where\\(strong\\)\\.${paragraph} \\{\\s*font-weight: var\\(--sehee-font-weight-bold\\)`,
     ),
   );
 });

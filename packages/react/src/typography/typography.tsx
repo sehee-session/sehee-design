@@ -9,12 +9,23 @@ export type TypographyColor = keyof typeof typographyColors;
 type TypographyElement =
   Exclude<TypographyVariant, 'small' | 'caption'> | 'span' | 'strong' | 'time';
 
-type TypographyProps = Omit<React.ComponentProps<'p'>, 'color'> & {
+type CommonProps = Omit<React.ComponentProps<'p'>, 'color' | 'ref'> & {
   variant?: TypographyVariant;
-  as?: TypographyElement;
   color?: TypographyColor;
-  dateTime?: React.ComponentProps<'time'>['dateTime'];
+  ref?: React.Ref<HTMLElement>;
 };
+
+type TypographyProps = CommonProps &
+  (
+    | {
+        as: 'time';
+        dateTime?: React.ComponentProps<'time'>['dateTime'];
+      }
+    | {
+        as?: Exclude<TypographyElement, 'time'>;
+        dateTime?: never;
+      }
+  );
 
 const defaultElement = (variant: TypographyVariant) =>
   variant === 'small' || variant === 'caption' ? 'span' : variant;
@@ -26,7 +37,7 @@ export const Typography = ({
   className,
   ...props
 }: TypographyProps) => {
-  const Tag = (as ?? defaultElement(variant)) as 'p';
+  const Tag = (as ?? defaultElement(variant)) as React.ElementType;
 
   return (
     <Tag

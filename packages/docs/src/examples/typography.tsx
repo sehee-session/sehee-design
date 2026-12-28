@@ -118,7 +118,7 @@ export const meta: PageMeta = {
         {
           name: 'dateTime',
           type: 'string',
-          description: 'as가 time일 때 기계가 읽는 날짜를 넣어요.',
+          description: 'as가 time일 때만 받아요. 기계가 읽는 날짜를 넣어요.',
         },
         {
           name: 'className',

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import * as React from 'react';
-import { describe, expect, it } from 'vitest';
-import { Typography } from '../index';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import { Card, Typography } from '../index';
 import * as styles from './typography.css';
 
 const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
@@ -112,5 +112,52 @@ describe('Typography', () => {
     for (const className of Object.values(styles.typographyColors)) {
       expect(screen.getByText('본문')).not.toHaveClass(className);
     }
+  });
+
+  it('태그에 맞는 요소 타입의 ref를 받는다', () => {
+    const time = React.createRef<HTMLTimeElement>();
+    const span = React.createRef<HTMLSpanElement>();
+    render(
+      <>
+        <Typography as="time" ref={time}>
+          날짜
+        </Typography>
+        <Typography as="span" ref={span}>
+          작성자
+        </Typography>
+      </>,
+    );
+
+    expect(time.current).toBe(screen.getByText('날짜'));
+    expect(span.current).toBe(screen.getByText('작성자'));
+  });
+
+  it('dateTime 타입은 as가 time일 때만 받는다', () => {
+    type Props = React.ComponentProps<typeof Typography>;
+    type TitleProps = React.ComponentProps<typeof Card.Title>;
+    type DescriptionProps = React.ComponentProps<typeof Card.Description>;
+
+    expectTypeOf<{ as: 'time'; dateTime: string }>().toExtend<Props>();
+    expectTypeOf<{ as: 'time'; dateTime: string }>().toExtend<TitleProps>();
+    expectTypeOf<{ dateTime: string }>().not.toExtend<Props>();
+    expectTypeOf<{ as: 'span'; dateTime: string }>().not.toExtend<Props>();
+    expectTypeOf<{ dateTime: string }>().not.toExtend<TitleProps>();
+    expectTypeOf<{ dateTime: string }>().not.toExtend<DescriptionProps>();
+  });
+
+  it('Card.Title as time은 dateTime을 전달한다', () => {
+    render(
+      <Card.Title as="time" dateTime="2026-12-28">
+        time
+      </Card.Title>,
+    );
+
+    expect(screen.getByText('time')).toHaveAttribute('datetime', '2026-12-28');
+  });
+
+  it('Card.Title에 as={undefined}를 줘도 h2로 그린다', () => {
+    render(<Card.Title as={undefined}>제목</Card.Title>);
+
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
   });
 });
