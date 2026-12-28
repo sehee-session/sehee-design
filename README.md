@@ -4,6 +4,35 @@
 
 문서 사이트: https://sehee-session.github.io/sehee-design/
 
+## 설치
+
+```bash
+pnpm add @sehee-design/react react react-dom
+```
+
+React 19 이상이 필요해요.
+
+## 사용
+
+CSS 두 개를 앱 진입점에서 한 번 불러와요. 빠지면 컴포넌트가 스타일 없이 나와요.
+
+```tsx
+import '@sehee-design/react/styles.css';
+import '@sehee-design/react/global.css';
+import { Button, Input } from '@sehee-design/react';
+
+export const Example = () => (
+  <>
+    <Input aria-label="이름" placeholder="이름" />
+    <Button variant="primary" size="md">
+      저장
+    </Button>
+  </>
+);
+```
+
+토스트, 확인 창, 다크 모드, 토큰 사용법은 [`@sehee-design/react` README](packages/react/README.md)를 봐 주세요.
+
 ## 패키지
 
 | 패키지 | 설명 |
