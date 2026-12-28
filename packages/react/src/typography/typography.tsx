@@ -1,19 +1,41 @@
 import type * as React from 'react';
-import { typographyVariants } from './typography.css';
+import { typographyColors, typographyVariants } from './typography.css';
 import { join } from '../utils/join';
 
 export type TypographyVariant = keyof typeof typographyVariants;
 
-type TypographyProps = React.ComponentProps<'p'> & {
+export type TypographyColor = keyof typeof typographyColors;
+
+type TypographyElement =
+  Exclude<TypographyVariant, 'small' | 'caption'> | 'span' | 'strong' | 'time';
+
+type TypographyProps = Omit<React.ComponentProps<'p'>, 'color'> & {
   variant?: TypographyVariant;
-  as?: TypographyVariant;
+  as?: TypographyElement;
+  color?: TypographyColor;
+  dateTime?: React.ComponentProps<'time'>['dateTime'];
 };
+
+const defaultElement = (variant: TypographyVariant) =>
+  variant === 'small' || variant === 'caption' ? 'span' : variant;
 
 export const Typography = ({
   variant = 'p',
-  as: Tag = variant,
+  as,
+  color,
   className,
   ...props
-}: TypographyProps) => (
-  <Tag {...props} className={join(typographyVariants[variant], className)} />
-);
+}: TypographyProps) => {
+  const Tag = (as ?? defaultElement(variant)) as 'p';
+
+  return (
+    <Tag
+      {...props}
+      className={join(
+        typographyVariants[variant],
+        color && typographyColors[color],
+        className,
+      )}
+    />
+  );
+};

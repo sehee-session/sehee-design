@@ -102,16 +102,19 @@ test('Typography는 variant마다 font-size와 font-weight를 자동으로 적�
     h5: ['lg', 'medium'],
     h6: ['md', 'medium'],
     p: ['md', 'regular'],
+    small: ['sm', 'regular'],
+    caption: ['xs', 'regular'],
   };
   const source = files.find(
     (output) => output.fileName === 'typography/typography.css.js',
   );
+  const code = String(source?.type === 'chunk' ? source.code : '');
+  const block = code.match(/typographyVariants = \{([^}]*)\}/)?.[1] ?? '';
   const classNames = Object.fromEntries(
-    [
-      ...String(source?.type === 'chunk' ? source.code : '').matchAll(
-        /(\w+): "([\w-]+)"/g,
-      ),
-    ].map(([, variant, className]) => [variant, className]),
+    [...block.matchAll(/(\w+): "([\w-]+)"/g)].map(([, variant, className]) => [
+      variant,
+      className,
+    ]),
   );
   const styles = readCss('styles.css');
 
@@ -128,6 +131,27 @@ test('Typography는 variant마다 font-size와 font-weight를 자동으로 적�
       `font-weight: var(--sehee-font-weight-${fontWeight});`,
     );
   }
+});
+
+test('Typography의 color와 strong은 variant 모양보다 우선한다', () => {
+  const source = files.find(
+    (output) => output.fileName === 'typography/typography.css.js',
+  );
+  const code = String(source?.type === 'chunk' ? source.code : '');
+  const styles = readCss('styles.css');
+  const paragraph = code.match(/p: "(\w+)"/)?.[1];
+  const danger = code.match(/danger: "(\w+)"/)?.[1];
+
+  expect(styles).toMatch(
+    new RegExp(
+      `\\.${danger}\\.${danger} \\{\\s*color: var\\(--sehee-color-danger\\)`,
+    ),
+  );
+  expect(styles).toMatch(
+    new RegExp(
+      `strong\\.${paragraph} \\{\\s*font-weight: var\\(--sehee-font-weight-bold\\)`,
+    ),
+  );
 });
 
 test('neutral 버튼은 text를 배경으로, bg를 글자로 쓴다', () => {
