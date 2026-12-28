@@ -98,6 +98,19 @@ describe('Card', () => {
     expect(image).toHaveAttribute('src', '/broken.png');
   });
 
+  it('Thumbnail은 마운트 전에 깨진 이미지의 src를 다시 불러온다', () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(
+      true,
+    );
+    const setAttribute = vi.spyOn(HTMLImageElement.prototype, 'setAttribute');
+
+    render(<Card.Thumbnail src="/broken.png" fallbackSrc="/no.png" />);
+
+    expect(
+      setAttribute.mock.calls.filter(([name]) => name === 'src'),
+    ).toHaveLength(2);
+  });
+
   it('Footer와 Actions는 클래스를 붙이고 Actions는 오른쪽 정렬 클래스를 더한다', () => {
     render(
       <>
