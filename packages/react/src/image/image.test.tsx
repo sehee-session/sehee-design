@@ -112,6 +112,57 @@ describe('Image', () => {
     expect(getImage()).toHaveAttribute('src', '/a.png');
   });
 
+  it('src 없이 srcSet만 있으면 srcSet을 쓰고, 깨지면 fallbackSrc로 바꾼다', () => {
+    render(
+      <Image
+        data-testid="image"
+        srcSet="/a@2x.png 2x"
+        fallbackSrc="/no.png"
+        alt=""
+      />,
+    );
+
+    expect(getImage()).toHaveAttribute('srcset', '/a@2x.png 2x');
+    expect(getImage()).not.toHaveAttribute('src');
+
+    fireEvent.error(getImage());
+
+    expect(getImage()).toHaveAttribute('src', '/no.png');
+    expect(getImage()).not.toHaveAttribute('srcset');
+  });
+
+  it('srcSet만 바뀌어도 다시 시도한다', () => {
+    const view = (srcSet: string) => (
+      <Image
+        data-testid="image"
+        src="/a.png"
+        srcSet={srcSet}
+        fallbackSrc="/no.png"
+        alt=""
+      />
+    );
+    const { rerender } = render(view('/a@2x.png 2x'));
+    fireEvent.error(getImage());
+
+    rerender(view('/b@2x.png 2x'));
+
+    expect(getImage()).toHaveAttribute('src', '/a.png');
+    expect(getImage()).toHaveAttribute('srcset', '/b@2x.png 2x');
+  });
+
+  it('마운트 전에 깨진 srcSet만 있는 이미지도 다시 불러온다', () => {
+    mockLoaded(0);
+    const setAttribute = vi.spyOn(HTMLImageElement.prototype, 'setAttribute');
+
+    render(<Image srcSet="/broken@2x.png 2x" alt="" />);
+
+    expect(
+      setAttribute.mock.calls.filter(
+        ([name]) => name.toLowerCase() === 'srcset',
+      ),
+    ).toHaveLength(2);
+  });
+
   it('마운트 전에 깨진 이미지는 다시 불러와 대체 이미지로 바꾼다', async () => {
     const reloaded = mockBrokenBeforeMount();
     const onError = vi.fn();

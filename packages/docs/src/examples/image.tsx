@@ -39,13 +39,13 @@ export const meta: PageMeta = {
       name: 'src',
       type: 'string | null',
       description:
-        '이미지 주소예요. 없거나 null이면 fallbackSrc를 써요. 값이 바뀌면 실패 상태를 초기화하고 다시 시도해요.',
+        '이미지 주소예요. 없거나 null이고 srcSet도 없으면 fallbackSrc를 써요. src나 srcSet이 바뀌면 실패 상태를 초기화하고 다시 시도해요.',
     },
     {
       name: 'fallbackSrc',
       type: 'string',
       description:
-        'src가 없거나 이미지가 깨졌을 때 대신 보이는 이미지예요. 이때 srcSet과 sizes는 빼요. 이것도 깨지면 더 바꾸지 않아요.',
+        'src와 srcSet이 모두 없거나 이미지가 깨졌을 때 대신 보이는 이미지예요. 이때 srcSet과 sizes는 빼요. 이것도 깨지면 더 바꾸지 않아요.',
     },
     {
       name: 'alt',

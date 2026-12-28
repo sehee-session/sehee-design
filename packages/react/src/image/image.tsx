@@ -6,10 +6,10 @@ export type ImageProps = Omit<React.ComponentProps<'img'>, 'src'> & {
 };
 
 const reloadIfBroken = (image: HTMLImageElement) => {
-  const src = image.getAttribute('src');
-  if (src && image.complete && image.naturalWidth === 0) {
-    image.setAttribute('src', src);
-  }
+  if (!image.complete || image.naturalWidth !== 0) return;
+  const name = image.getAttribute('src') ? 'src' : 'srcset';
+  const value = image.getAttribute(name);
+  if (value) image.setAttribute(name, value);
 };
 
 export const Image = ({
@@ -23,11 +23,17 @@ export const Image = ({
   ...props
 }: ImageProps) => {
   const imageRef = React.useRef<HTMLImageElement>(null);
-  const [failed, setFailed] = React.useState<{ src: ImageProps['src'] }>();
+  const [failed, setFailed] = React.useState<{
+    src: ImageProps['src'];
+    srcSet: ImageProps['srcSet'];
+  }>();
 
-  if (failed && failed.src !== src) setFailed(undefined);
+  const hasFailed =
+    failed !== undefined && failed.src === src && failed.srcSet === srcSet;
 
-  const useFallback = Boolean(fallbackSrc) && (!src || failed?.src === src);
+  if (failed && !hasFailed) setFailed(undefined);
+
+  const useFallback = Boolean(fallbackSrc) && (hasFailed || (!src && !srcSet));
 
   React.useImperativeHandle(ref, () => imageRef.current!, []);
 
@@ -45,7 +51,7 @@ export const Image = ({
       alt={alt}
       onError={(event) => {
         onError?.(event);
-        setFailed({ src });
+        setFailed({ src, srcSet });
       }}
     />
   );

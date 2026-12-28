@@ -102,13 +102,14 @@ export const meta: PageMeta = {
         {
           name: 'src',
           type: 'string | null',
-          description: '이미지 주소예요. 없거나 null이면 fallbackSrc를 써요.',
+          description:
+            '이미지 주소예요. 없거나 null이고 srcSet도 없으면 fallbackSrc를 써요.',
         },
         {
           name: 'fallbackSrc',
           type: 'string',
           description:
-            'src가 없거나 이미지가 깨졌을 때 대신 보이는 이미지예요. 없으면 깨져도 바꾸지 않아요. 동작은 Image와 같아요.',
+            'src와 srcSet이 모두 없거나 이미지가 깨졌을 때 대신 보이는 이미지예요. 없으면 깨져도 바꾸지 않아요. 동작은 Image와 같아요.',
         },
         {
           name: 'alt',
