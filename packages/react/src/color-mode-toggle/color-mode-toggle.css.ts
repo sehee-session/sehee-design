@@ -4,6 +4,7 @@ import {
   style,
   styleVariants,
 } from '@vanilla-extract/css';
+import { slotSize } from '../icon/icon.css';
 import { vars } from '../styles/theme.css';
 
 const box = createVar();
@@ -39,7 +40,8 @@ globalStyle(`button.${trigger}:focus-visible`, {
   outlineOffset: '3px',
 });
 
-globalStyle(`button.${trigger} > svg`, {
+globalStyle(`:where(button.${trigger}) > svg`, {
+  vars: { [slotSize]: glyph },
   width: glyph,
   height: glyph,
 });
