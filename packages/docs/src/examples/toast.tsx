@@ -4,7 +4,7 @@ import {
   ToastProvider,
   type ToastOptions,
   vars,
-} from '@seh-ui/react';
+} from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

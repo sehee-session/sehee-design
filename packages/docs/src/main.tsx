@@ -1,5 +1,5 @@
-import '@seh-ui/react/styles.css';
-import '@seh-ui/react/global.css';
+import '@sehee-design/react/styles.css';
+import '@sehee-design/react/global.css';
 import './docs.css';
 
 import * as React from 'react';

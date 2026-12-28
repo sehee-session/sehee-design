@@ -1,4 +1,4 @@
-import { nested, vars } from '@seh-ui/react';
+import { nested, vars } from '@sehee-design/react';
 import {
   darkColor,
   fontSize,
@@ -12,7 +12,7 @@ import {
   size,
   spacing,
   yellow,
-} from '@seh-ui/tokens';
+} from '@sehee-design/tokens';
 import type * as React from 'react';
 
 import { checkLevelLabel, type PageMeta } from '../page-meta';

@@ -223,10 +223,10 @@ importers:
 
   packages/docs:
     dependencies:
-      '@seh-ui/react':
+      '@sehee-design/react':
         specifier: workspace:*
         version: link:../react
-      '@seh-ui/tokens':
+      '@sehee-design/tokens':
         specifier: workspace:*
         version: link:../tokens
       '@shikijs/core':
@@ -272,7 +272,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@seh-ui/tokens':
+      '@sehee-design/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:

@@ -1,4 +1,4 @@
-import { Field, Input, Textarea, vars } from '@seh-ui/react';
+import { Field, Input, Textarea, vars } from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

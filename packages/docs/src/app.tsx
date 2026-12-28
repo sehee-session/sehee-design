@@ -1,4 +1,4 @@
-import { Appbar } from '@seh-ui/react';
+import { Appbar } from '@sehee-design/react';
 import * as React from 'react';
 
 import { Home } from './home';

@@ -1,4 +1,4 @@
-import { Radio, vars } from '@seh-ui/react';
+import { Radio, vars } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

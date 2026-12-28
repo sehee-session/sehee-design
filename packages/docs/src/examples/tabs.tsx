@@ -1,4 +1,4 @@
-import { Tabs, vars, type TabsVariant } from '@seh-ui/react';
+import { Tabs, vars, type TabsVariant } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

@@ -36,7 +36,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build docs
-        run: pnpm --filter @seh-ui/docs... build
+        run: pnpm --filter @sehee-design/docs... build
         env:
           DOCS_BASE: /seh-ui/
 

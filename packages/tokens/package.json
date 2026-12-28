@@ -1,5 +1,5 @@
 {
-  "name": "@seh-ui/tokens",
+  "name": "@sehee-design/tokens",
   "version": "0.1.0",
   "description": "seh-ui design tokens",
   "license": "MIT",
@@ -22,7 +22,7 @@
   ],
   "exports": {
     ".": {
-      "@seh-ui/source": "./src/index.ts",
+      "@sehee-design/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }

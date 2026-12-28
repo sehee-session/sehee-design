@@ -24,14 +24,14 @@ const emitGlobalStylesheet = (): Plugin => {
 };
 
 export default defineConfig({
-  resolve: { conditions: ['@seh-ui/source', ...defaultClientConditions] },
+  resolve: { conditions: ['@sehee-design/source', ...defaultClientConditions] },
   plugins: [vanillaExtractPlugin(), emitGlobalStylesheet()],
   build: {
     lib: { entry: 'src/index.ts', formats: ['es'], cssFileName: 'styles' },
     sourcemap: true,
     minify: false,
     rolldownOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@seh-ui\//],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@sehee-design\//],
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',

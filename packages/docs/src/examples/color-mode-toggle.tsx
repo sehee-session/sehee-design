@@ -1,4 +1,4 @@
-import { type ColorMode, ColorModeToggle, vars } from '@seh-ui/react';
+import { type ColorMode, ColorModeToggle, vars } from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

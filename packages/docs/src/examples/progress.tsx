@@ -1,4 +1,4 @@
-import { Progress, vars } from '@seh-ui/react';
+import { Progress, vars } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

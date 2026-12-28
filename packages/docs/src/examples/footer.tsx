@@ -1,4 +1,4 @@
-import { Footer, Typography } from '@seh-ui/react';
+import { Footer, Typography } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

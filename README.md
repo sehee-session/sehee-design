@@ -6,13 +6,13 @@
 
 ## 패키지
 
-| 패키지                              | 설명                                   |
-| ----------------------------------- | -------------------------------------- |
-| [`@seh-ui/react`](packages/react)   | React 컴포넌트                         |
-| [`@seh-ui/tokens`](packages/tokens) | 색, 크기, 그림자 같은 디자인 토큰      |
-| `@seh-ui/docs`                      | 컴포넌트를 눈으로 확인하는 문서 사이트 |
+| 패키지 | 설명 |
+| --- | --- |
+| [`@sehee-design/react`](packages/react) | React 컴포넌트 |
+| [`@sehee-design/tokens`](packages/tokens) | 색, 크기, 그림자 같은 디자인 토큰 |
+| `@sehee-design/docs` | 컴포넌트를 눈으로 확인하는 문서 사이트 |
 
-`@seh-ui/react`는 `@seh-ui/tokens`를 의존해요.
+`@sehee-design/react`는 `@sehee-design/tokens`를 의존해요.
 
 ## 개발
 

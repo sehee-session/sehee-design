@@ -7,7 +7,7 @@ import {
   shadow,
   size,
   spacing,
-} from '@seh-ui/tokens';
+} from '@sehee-design/tokens';
 import {
   assignVars,
   createGlobalTheme,

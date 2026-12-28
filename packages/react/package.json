@@ -1,5 +1,5 @@
 {
-  "name": "@seh-ui/react",
+  "name": "@sehee-design/react",
   "version": "0.1.0",
   "description": "seh-ui React components",
   "license": "MIT",
@@ -24,7 +24,7 @@
   ],
   "exports": {
     ".": {
-      "@seh-ui/source": "./src/index.ts",
+      "@sehee-design/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -38,7 +38,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@seh-ui/tokens": "workspace:*"
+    "@sehee-design/tokens": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",

@@ -1,4 +1,4 @@
-import { contrast, darkColor, lightColor } from '@seh-ui/tokens';
+import { contrast, darkColor, lightColor } from '@sehee-design/tokens';
 
 export type ColorName = keyof typeof lightColor;
 

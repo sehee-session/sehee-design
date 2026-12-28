@@ -1,4 +1,4 @@
-import { TableOfContents, vars } from '@seh-ui/react';
+import { TableOfContents, vars } from '@sehee-design/react';
 import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';

@@ -1,11 +1,11 @@
 import { groupNames } from './nav';
 import { toHref } from './route';
 
-const install = 'pnpm add @seh-ui/react react react-dom';
+const install = 'pnpm add @sehee-design/react react react-dom';
 
-const usage = `import '@seh-ui/react/styles.css';
-import '@seh-ui/react/global.css';
-import { Button, Input } from '@seh-ui/react';
+const usage = `import '@sehee-design/react/styles.css';
+import '@sehee-design/react/global.css';
+import { Button, Input } from '@sehee-design/react';
 
 export const Example = () => (
   <>

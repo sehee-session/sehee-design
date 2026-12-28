@@ -1,4 +1,4 @@
-import { Tabs } from '@seh-ui/react';
+import { Tabs } from '@sehee-design/react';
 import * as React from 'react';
 
 import {

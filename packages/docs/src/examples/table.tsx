@@ -1,4 +1,4 @@
-import { Table } from '@seh-ui/react';
+import { Table } from '@sehee-design/react';
 import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';

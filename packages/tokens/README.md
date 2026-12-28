@@ -1,11 +1,11 @@
-# @seh-ui/tokens
+# @sehee-design/tokens
 
 seh-ui의 디자인 토큰이에요. 값만 담은 일반 객체라서 React 없이도 쓸 수 있어요.
 
 ## 설치
 
 ```bash
-pnpm add @seh-ui/tokens
+pnpm add @sehee-design/tokens
 ```
 
 ## 들어 있는 것
@@ -23,7 +23,7 @@ pnpm add @seh-ui/tokens
 ## 사용
 
 ```ts
-import { darkColor, lightColor, spacing } from '@seh-ui/tokens';
+import { darkColor, lightColor, spacing } from '@sehee-design/tokens';
 
 const buttonStyle = {
   padding: spacing.md,
@@ -32,7 +32,7 @@ const buttonStyle = {
 };
 ```
 
-React 컴포넌트와 함께 쓴다면 `@seh-ui/react`의 `vars`로 CSS 변수를 쓰는 편이 모드 전환에 맞아요.
+React 컴포넌트와 함께 쓴다면 `@sehee-design/react`의 `vars`로 CSS 변수를 쓰는 편이 모드 전환에 맞아요.
 
 ## 라이선스
 
