@@ -26,6 +26,8 @@ export { Icon } from './icon/icon';
 export type { IconName, IconSize } from './icon/icon';
 export { Card } from './card/card';
 export type { CardDirection } from './card/card';
+export { Image } from './image/image';
+export type { ImageProps } from './image/image';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
 export { Progress } from './progress/progress';
@@ -61,5 +63,8 @@ export type { ToastType } from './toast/toast-store';
 export { Tooltip } from './tooltip/tooltip';
 export type { TooltipPlacement } from './tooltip/tooltip';
 export { Typography } from './typography/typography';
-export type { TypographyVariant } from './typography/typography';
+export type {
+  TypographyColor,
+  TypographyVariant,
+} from './typography/typography';
 export { VisuallyHidden } from './visually-hidden/visually-hidden';

@@ -1,6 +1,6 @@
 import type * as React from 'react';
 import { glyphs } from './glyphs';
-import { iconSizes } from './icon.css';
+import { defaultIconSize, iconSizes } from './icon.css';
 import { join } from '../utils/join';
 
 export type IconName = keyof typeof glyphs;
@@ -15,19 +15,13 @@ type IconProps = Omit<
   label?: string;
 };
 
-export const Icon = ({
-  icon,
-  size = 'md',
-  label,
-  className,
-  ...props
-}: IconProps) => {
+export const Icon = ({ icon, size, label, className, ...props }: IconProps) => {
   const svgProps: React.ComponentProps<'svg'> = {
     'aria-hidden': label ? undefined : true,
     role: label ? 'img' : undefined,
     'aria-label': label,
     ...props,
-    className: join(iconSizes[size], className),
+    className: join(size ? iconSizes[size] : defaultIconSize, className),
   };
 
   if (typeof icon !== 'string') {

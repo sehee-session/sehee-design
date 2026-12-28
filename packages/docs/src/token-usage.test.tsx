@@ -18,6 +18,8 @@ test('컴포넌트 스타일에서 사용한 토큰을 뽑는다', () => {
 
 test('함수 인자로 넘긴 토큰도 뽑는다', () => {
   expect(tokensOf('typography', 'fontSize')).toEqual([
+    'xs',
+    'sm',
     'md',
     'lg',
     'xl',

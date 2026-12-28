@@ -1,4 +1,5 @@
 import type * as React from 'react';
+import { Image, type ImageProps } from '../image/image';
 import { Typography } from '../typography/typography';
 import * as styles from './card.css';
 import { join } from '../utils/join';
@@ -16,37 +17,9 @@ const Root = ({ direction = 'vertical', className, ...props }: RootProps) => (
   />
 );
 
-type ThumbnailProps = Omit<React.ComponentProps<'img'>, 'src'> & {
-  src?: string | null;
-  fallbackSrc?: string;
-};
-
-const Thumbnail = ({
-  src,
-  fallbackSrc,
-  alt = '',
-  className,
-  onError,
-  ...props
-}: ThumbnailProps) => {
-  const handleError = (
-    event: React.SyntheticEvent<HTMLImageElement, Event>,
-  ) => {
-    onError?.(event);
-    if (!fallbackSrc) return;
-    event.currentTarget.src = fallbackSrc;
-  };
-
-  return (
-    <img
-      {...props}
-      src={src || fallbackSrc}
-      alt={alt}
-      className={join(styles.thumbnail, className)}
-      onError={handleError}
-    />
-  );
-};
+const Thumbnail = ({ alt = '', className, ...props }: ImageProps) => (
+  <Image {...props} alt={alt} className={join(styles.thumbnail, className)} />
+);
 
 const Content = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.content, className)} />
@@ -54,15 +27,16 @@ const Content = ({ className, ...props }: React.ComponentProps<'div'>) => (
 
 type TypographyProps = React.ComponentProps<typeof Typography>;
 
-const Title = ({
-  as = 'h2',
-  className,
-  ...props
-}: Omit<TypographyProps, 'variant'>) => (
+type TitleProps = TypographyProps extends infer Props
+  ? Props extends unknown
+    ? Omit<Props, 'variant'>
+    : never
+  : never;
+
+const Title = ({ className, ...props }: TitleProps) => (
   <Typography
-    {...props}
+    {...(props.as === 'time' ? props : { ...props, as: props.as ?? 'h2' })}
     variant="h5"
-    as={as}
     className={join(styles.title, className)}
   />
 );
@@ -70,7 +44,7 @@ const Title = ({
 const Description = ({
   className,
   ...props
-}: Omit<TypographyProps, 'variant' | 'as'>) => (
+}: Omit<TypographyProps, 'variant' | 'as' | 'dateTime'>) => (
   <Typography
     {...props}
     variant="p"
